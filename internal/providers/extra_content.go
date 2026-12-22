@@ -55,10 +55,14 @@ func adaptExtraContent(req *core.ChatRequest, providerType string) *core.ChatReq
 	return &adapted
 }
 
-// adaptResponsesExtraContent is adaptExtraContent for a Responses request:
+// AdaptResponsesExtraContent is adaptExtraContent for a Responses request:
 // the foreign vendors are removed from every input item's extra_content
 // before the provider (native or chat-backed) sees the items. The caller's
 // request and its items remain unchanged.
+func AdaptResponsesExtraContent(req *core.ResponsesRequest, providerType string) *core.ResponsesRequest {
+	return adaptResponsesExtraContent(req, providerType)
+}
+
 func adaptResponsesExtraContent(req *core.ResponsesRequest, providerType string) *core.ResponsesRequest {
 	if req == nil {
 		return req
